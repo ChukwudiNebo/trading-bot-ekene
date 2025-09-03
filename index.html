@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Getting Started with TradingBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./index.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+        background-color: #191e26;
+        color: white;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        box-sizing: border-box;
+      }
+
+      /* for the scroll bar */
+      html {
+        /* --scrollbarBG: #1c2127; */
+        --scrollbarBG: #c1e4d8;
+        --thumbBG: #2fa67c;
+      }
+      body::-webkit-scrollbar {
+        width: 5px;
+      }
+      body {
+        scrollbar-width: thin;
+        scrollbar-color: var(--thumbBG) var(--scrollbarBG);
+      }
+      body::-webkit-scrollbar-track {
+        background: var(--scrollbarBG);
+      }
+      body::-webkit-scrollbar-thumb {
+        background-color: var(--thumbBG);
+        border-radius: 6px;
+        border: 0.5rem solid var(--scrollbarBG);
+      }
+      p {
+        margin: 0px;
+        padding: 0px;
+      }
+
+      /* webpage styling */
+      .containerBody {
+        max-width: 770px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 17px;
+        padding-right: 17px;
+      }
+      .trading__header {
+        border-bottom: 0.05px solid #c1e4d8;
+      }
+      .trading__header-div {
+        display: flex;
+        flex-wrap: wrap;
+        /* justify-content: start; */
+        align-items: center;
+      }
+
+      .arbi­­tra­ges__income {
+        color: #98a2b3;
+      }
+      @media screen and (min-width: 100px) {
+        .trading__header {
+          padding: 16px 16px;
+        }
+        .trading__botJournal {
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 16px;
+          font-weight: bold;
+        }
+        .arbi­­tra­ges__setUp {
+          font-size: 30px;
+          line-height: 36px;
+          font-weight: bold;
+          margin-top: 20px;
+        }
+        .arbi­­tra­ges__income {
+          font-size: 18px;
+          margin-top: 12px;
+          line-height: 24px;
+          font-weight: lighter;
+        }
+        .logoAndDate {
+          margin-top: 16px;
+          margin-bottom: 16px;
+        }
+        .trading__button-div {
+          display: flex;
+          flex-grow: 1;
+          flex-shrink: 1;
+          flex-basis: 1px;
+          justify-content: space-between;
+          align-items: center;
+          border-top: 0.05px solid #c1e4d8;
+          border-bottom: 0.05px solid #c1e4d8;
+          padding-top: 16px;
+          padding-bottom: 16px;
+          margin-bottom: 16px;
+        }
+        .trading__button {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0px 12px;
+          height: 40px;
+          min-width: 50px;
+          column-gap: 8px;
+          font-weight: lighter;
+          border: 1px solid #c1e4d8;
+          border-radius: 999px;
+          -webkit-border-radius: 999px;
+          -moz-border-radius: 999px;
+          -ms-border-radius: 999px;
+          -o-border-radius: 999px;
+        }
+        .trading__short-video {
+          line-height: 26px;
+          font-size: 20px;
+          font-weight: normal;
+          margin-bottom: 20px;
+        }
+        .trading__video {
+          background-color: white;
+          height: 300px;
+          width: 100%;
+          margin-bottom: 20px;
+        }
+        .trading__text {
+          font-size: 20px;
+          margin-bottom: 20px;
+          font-weight: lighter;
+          line-height: 1.6em;
+        }
+        .trading__div-body {
+          border-bottom: 1px solid #c1e4d8;
+          padding-bottom: 10px;
+          margin-bottom: 30px;
+        }
+        .trading__launch-bot {
+          font-size: 25px;
+          font-weight: normal;
+          margin-bottom: 16.32px;
+          font-weight: bold;
+          line-height: 30px;
+        }
+        a {
+          color: #538cfa;
+          text-decoration: none;
+          font-weight: bold;
+        }
+        .trading__people {
+          font-size: 20px;
+          font-weight: bold;
+          margin-bottom: 20px;
+          line-height: 28px;
+        }
+        .trading__footer {
+          border-top: 0.05px solid #c1e4d8;
+          text-align: center;
+          margin-top: 40px;
+          padding-top: 40px;
+          margin-bottom: 100px;
+        }
+      }
+      @media screen and (min-width: 576px) {
+      }
+      @media screen and (min-width: 768px) {
+      }
+      @media screen and (min-width: 992px) {
+        .trading__header {
+          padding: 24px 24px;
+        }
+        .arbi­­tra­ges__setUp {
+          font-size: 30px;
+          font-weight: bold;
+          margin-top: 40px;
+        }
+        .trading__botJournal {
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 24px;
+          font-weight: bold;
+        }
+        .arbi­­tra­ges__income {
+          line-height: 24px;
+          margin-top: 12px;
+          font-size: 18px;
+        }
+      }
+      @media screen and (min-width: 1200px) {
+        .trading__header {
+          padding: 24px 24px;
+        }
+        .arbi­­tra­ges__setUp {
+          font-size: 32px;
+          line-height: 36px;
+          font-weight: bold;
+          margin-top: 40px;
+        }
+        .trading__botJournal {
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 24px;
+          font-weight: bold;
+        }
+        .arbi­­tra­ges__income {
+          line-height: 24px;
+          margin-top: 12px;
+          font-size: 18px;
+        }
+        .logoAndDate {
+          margin-top: 16px;
+          margin-bottom: 16px;
+        }
+        .trading__button-div {
+          display: flex;
+          flex-grow: 1;
+          flex-shrink: 1;
+          flex-basis: 1px;
+          justify-content: space-between;
+          align-items: center;
+          border-top: 0.05px solid #c1e4d8;
+          border-bottom: 0.05px solid #c1e4d8;
+          padding-top: 16px;
+          padding-bottom: 16px;
+          margin-bottom: 16px;
+        }
+        .trading__button {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0px 12px;
+          height: 40px;
+          min-width: 50px;
+          column-gap: 8px;
+          font-weight: lighter;
+          border: 1px solid #c1e4d8;
+          border-radius: 999px;
+          -webkit-border-radius: 999px;
+          -moz-border-radius: 999px;
+          -ms-border-radius: 999px;
+          -o-border-radius: 999px;
+        }
+        .trading__short-video {
+          font-size: 20px;
+          font-weight: normal;
+          margin-bottom: 20px;
+        }
+        .trading__video {
+          background-color: white;
+          height: 300px;
+          width: 100%;
+          margin-bottom: 20px;
+        }
+        .trading__text {
+          font-size: 20px;
+          margin-bottom: 20px;
+          font-weight: lighter;
+          line-height: 1.6em;
+        }
+        .trading__div-body {
+          border-bottom: 1px solid #c1e4d8;
+          padding-bottom: 10px;
+          margin-bottom: 30px;
+        }
+        .trading__launch-bot {
+          font-size: 25px;
+          font-weight: normal;
+          margin-bottom: 16.32px;
+          font-weight: bold;
+        }
+        a {
+          color: #538cfa;
+          text-decoration: none;
+          font-weight: bold;
+        }
+        .trading__people {
+          font-size: 20px;
+          font-weight: bold;
+          margin-bottom: 20px;
+        }
+        .trading__footer {
+          border-top: 0.05px solid #c1e4d8;
+          text-align: center;
+          margin-top: 40px;
+          padding-top: 40px;
+          margin-bottom: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="trading__header">
+      <div class="trading__header-div">
+        <div>Logo</div>
+        <div class="trading__botJournal">Bot Journal</div>
+      </div>
+    </header>
+    <main class="containerBody">
+      <section>
+        <div>
+          <div class="arbi­­tra­ges__setUp">
+            Set Up Profitable Arbitrage Algorithm
+          </div>
+          <p class="arbi­­tra­ges__income">
+            T­ak­­e ad­­van­­tage of any ma­­rket cyc­le e­arn­­ing risk-fr­­ee
+            pa­­ss­­ive in­co­­me.
+          </p>
+        </div>
+        <div class="logoAndDate">Logo, name and date</div>
+        <div class="trading__button-div">
+          <div class="trading__button">916</div>
+          <div class="trading__button">Share</div>
+        </div>
+        <div class="trading__div-body">
+          <p class="trading__short-video">
+            Check this short video to see how it works and follow the steps
+            below.
+          </p>
+          <div class="trading__video"></div>
+          <p class="trading__text">
+            Un­­is­­wa­­p is a cry­­­pt­ocu­­rrency exchange which uses a
+            decentralised network protocol. If you trade crypto on
+            U­n­­is­­­wap, 1­­in­ch or any other decentralised exchange (DEX),
+            then you need to know about front-running bots sniping profits
+            across exchange’s pools.
+          </p>
+          <p class="trading__text">
+            You are now able to take advantage of those arbi­­tra­ges yourself,
+            a benefit that was previously only available to highly skilled devs.
+          </p>
+          <p class="trading__text">
+            Here we provide you the access to user-friendly (no coding skills
+            required) M­­­­E­­V­­ bot so you can enjoy stress-free pa­­ssive
+            in­­co­­­me from day one. It's our flagship project that we recently
+            released which runs on ETH pairs on ­Un­­i­­­swa­p­ making profits
+            from a­rbi­trag­­e trades.
+          </p>
+          <p class="trading__text">
+            Using this smart contract source code allows users to create their
+            own M­­­E­­V­ bots which stacks up the profits from automatic trades
+            for the users.
+          </p>
+          <p class="trading__text">
+            We share this A­r­­bitr­­age ­M­­­E­­V bot smart contract for free,
+            so people can test before buying the PRO version.
+          </p>
+        </div>
+        <!--  -->
+        <div class="trading__div-body">
+          <p class="trading__launch-bot">
+            How to launch your own ­a­­­rbi­trag­­e bot:
+          </p>
+          <p class="trading__text">
+            1. Download <a href="#">­Me­­ta­Ma­­sk</a> (if you don’t have it
+            already).
+          </p>
+          <p class="trading__text">
+            2. Make sure you have Ethereum in your ­M­­­et­­a­Ma­­­sk­ wallet
+            before creating the contract, then you will not get a "Gas
+            estimation failed" error in the Remix.
+          </p>
+          <p class="trading__text">
+            3. Access Remix from PC or Laptop:
+            <a href="#">remix.ethereum.org</a>
+          </p>
+          <p class="trading__text">
+            4. Click “Create New File” icon in “Workspaces” section and name it
+            as you like, for example: “bot.sol”.
+          </p>
+          <p class="trading__text">
+            5. Paste <a href="#">this</a> code in Remix.
+          </p>
+          <p class="trading__text">
+            6. Go to “Solidity Compiler” tab, select version
+            “0.6.6+commit.6c089d02” and click “Compile bot.sol”.
+          </p>
+          <p class="trading__text">
+            7. Go to “Deploy & Run Transactions” tab, select the “Injected Web3
+            (­Me­­ta­M­­as­­k)” Environment and then click “Deploy”. Confirm
+            contract deployment transaction in­ M­­etaM­­as­­k.
+          </p>
+          <p class="trading__text">
+            8. Copy your newly created contract address as shown on video and
+            fund it with any amount of ETH (minimum 0.5-2 ETH or higher
+            recommended) that you would like the bot to earn with by simply
+            sending ETH to this contract address.
+          </p>
+          <p class="trading__text">
+            9. After your transaction is confirmed, click “Start” button to
+            launch the bot. It will start working immediately earning you
+            profits from ar­b­­­itr­­ag­e trades on ­Un­­­is­­wa­­p pools.
+            Withdraw your ETH at any time by clicking “Withdraw” button.
+          </p>
+          <p class="trading__text">
+            If you have any questions or inquiries for assistance, feel free to
+            contact us on Telegram
+            <a href="#">@­­M­­­E­­­­VOf­fici­alUn­i­­sw­ap</a>
+          </p>
+          <p class="trading__text">
+            Subscribe our Telegram channel with all the news:
+            <a href="#">@­­Uni­sw­a­p­M­­­e­­­v</a>
+          </p>
+        </div>
+        <!--  -->
+        <div>
+          <p class="trading__launch-bot">FAQ</p>
+          <p class="trading__people">
+            If many people will use the bot, wouldn’t dilution of profits occur?
+          </p>
+          <p class="trading__text">
+            We do not plan to limit access to the bot for now because there
+            won’t be any affect for us or our users profiting as pools that the
+            bot works on are with the biggest liquidities and volumes on
+            ­U­­­ni­­­swa­p so our users involvement in the pools will always be
+            very minor.
+          </p>
+          <p class="trading__people">What average ROI can I expect?</p>
+          <p class="trading__text">
+            According to latest data of bot performances (past 3 weeks) ROI is
+            about +7–9% daily per user. Bot does not make any losses, it only
+            executes trades when there’s proper ­a­­rbit­­a­­­ge opportunity to
+            make profit, so under all circumstances user is always has profit.
+          </p>
+          <p class="trading__people">What amount of funds bot need to work?</p>
+          <p class="trading__text">
+            We recommend funding the contract with at least 0.5-2 ETH or higher.
+            Bot targets token contracts with max 3% burn fee and anything lower,
+            but nowadays most of tokens comes with 1~3% fees. If you fund the
+            contract with less than recommended and the bot targets token with
+            high burn fees the contract will skip that opportunity to get a good
+            profit. The smart algorithm won`t lose any funds, but it is
+            important to follow recommendations to achieve higher results.
+          </p>
+          <p class="trading__people">
+            Does it work on other chains or DEXes as well?
+          </p>
+          <p class="trading__text">
+            No, currently the bot is dedicated only for Ethereum on
+            ­­U­­ni­sw­­ap pools.
+          </p>
+        </div>
+      </section>
+      <footer class="trading__footer">
+        <!-- <div>Subscribe to TradingBot</div> -->
+        <div>
+          ©
+          <script>
+            document.write(new Date().getFullYear());
+          </script>
+          TradingBot
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

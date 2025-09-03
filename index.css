@@ -1,0 +1,291 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  background-color: #191e26;
+  color: white;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  box-sizing: border-box;
+}
+
+/* for the scroll bar */
+html {
+  /* --scrollbarBG: #1c2127; */
+  --scrollbarBG: #c1e4d8;
+  --thumbBG: #2fa67c;
+}
+body::-webkit-scrollbar {
+  width: 5px;
+}
+body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--thumbBG) var(--scrollbarBG);
+}
+body::-webkit-scrollbar-track {
+  background: var(--scrollbarBG);
+}
+body::-webkit-scrollbar-thumb {
+  background-color: var(--thumbBG);
+  border-radius: 6px;
+  border: 0.5rem solid var(--scrollbarBG);
+}
+p {
+  margin: 0px;
+  padding: 0px;
+}
+
+/* webpage styling */
+.containerBody {
+  max-width: 770px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 17px;
+  padding-right: 17px;
+}
+.trading__header {
+  border-bottom: 0.05px solid #c1e4d8;
+}
+.trading__header-div {
+  display: flex;
+  flex-wrap: wrap;
+  /* justify-content: start; */
+  align-items: center;
+}
+
+.arbi­­tra­ges__income {
+  color: #98a2b3;
+}
+@media screen and (min-width: 100px) {
+  .trading__header {
+    padding: 16px 16px;
+  }
+  .trading__botJournal {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .arbi­­tra­ges__setUp {
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+  .arbi­­tra­ges__income {
+    font-size: 18px;
+    margin-top: 12px;
+    line-height: 24px;
+    font-weight: lighter;
+  }
+  .logoAndDate {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  .trading__button-div {
+    display: flex;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 1px;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.05px solid #c1e4d8;
+    border-bottom: 0.05px solid #c1e4d8;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .trading__button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 12px;
+    height: 40px;
+    min-width: 50px;
+    column-gap: 8px;
+    font-weight: lighter;
+    border: 1px solid #c1e4d8;
+    border-radius: 999px;
+    -webkit-border-radius: 999px;
+    -moz-border-radius: 999px;
+    -ms-border-radius: 999px;
+    -o-border-radius: 999px;
+  }
+  .trading__short-video {
+    line-height: 26px;
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 20px;
+  }
+  .trading__video {
+    background-color: white;
+    height: 300px;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .trading__text {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: lighter;
+    line-height: 1.6em;
+  }
+  .trading__div-body {
+    border-bottom: 1px solid #c1e4d8;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+  }
+  .trading__launch-bot {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 16.32px;
+    font-weight: bold;
+    line-height: 30px;
+  }
+  a {
+    color: #538cfa;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .trading__people {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 28px;
+  }
+  .trading__footer {
+    border-top: 0.05px solid #c1e4d8;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 40px;
+    margin-bottom: 100px;
+  }
+}
+@media screen and (min-width: 576px) {
+}
+@media screen and (min-width: 768px) {
+}
+@media screen and (min-width: 992px) {
+  .trading__header {
+    padding: 24px 24px;
+  }
+  .arbi­­tra­ges__setUp {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 40px;
+  }
+  .trading__botJournal {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .arbi­­tra­ges__income {
+    line-height: 24px;
+    margin-top: 12px;
+    font-size: 18px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .trading__header {
+    padding: 24px 24px;
+  }
+  .arbi­­tra­ges__setUp {
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: bold;
+    margin-top: 40px;
+  }
+  .trading__botJournal {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .arbi­­tra­ges__income {
+    line-height: 24px;
+    margin-top: 12px;
+    font-size: 18px;
+  }
+  .logoAndDate {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  .trading__button-div {
+    display: flex;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 1px;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.05px solid #c1e4d8;
+    border-bottom: 0.05px solid #c1e4d8;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+  .trading__button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 12px;
+    height: 40px;
+    min-width: 50px;
+    column-gap: 8px;
+    font-weight: lighter;
+    border: 1px solid #c1e4d8;
+    border-radius: 999px;
+    -webkit-border-radius: 999px;
+    -moz-border-radius: 999px;
+    -ms-border-radius: 999px;
+    -o-border-radius: 999px;
+  }
+  .trading__short-video {
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 20px;
+  }
+  .trading__video {
+    background-color: white;
+    height: 300px;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .trading__text {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: lighter;
+    line-height: 1.6em;
+  }
+  .trading__div-body {
+    border-bottom: 1px solid #c1e4d8;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+  }
+  .trading__launch-bot {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 16.32px;
+    font-weight: bold;
+  }
+  a {
+    color: #538cfa;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .trading__people {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .trading__footer {
+    border-top: 0.05px solid #c1e4d8;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 40px;
+    margin-bottom: 100px;
+  }
+}
